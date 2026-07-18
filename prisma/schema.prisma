@@ -1,0 +1,12 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "sqlite" url = "file:./dev.db" }
+
+// The graph is stored as JSON to keep the MVP flexible as node types evolve.
+model Canvas {
+  id        String   @id @default(cuid())
+  title     String
+  prompt    String?
+  graph     Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
