@@ -29,4 +29,5 @@ Thumbs.db
 prisma/dev.db
 prisma/dev.db-journal
 
-.env.local
+# TypeScript
+tsconfig.tsbuildinfo
