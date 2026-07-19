@@ -163,7 +163,7 @@ Manage multiple thinking journeys.
 
 ### Landing Page
 
-![Landing](assets/landing.png)
+![Landing](assets/landing_page.png)
 
 ---
 
@@ -173,11 +173,6 @@ Manage multiple thinking journeys.
 
 ---
 
-### Continue Thinking
-
-![Continue Thinking](assets/continue.png)
-
----
 
 ### Thinking Notebook
 
