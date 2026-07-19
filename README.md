@@ -2,11 +2,11 @@
 
 # 🌈 Mosaic
 
-### *Turn messy thoughts into beautiful thinking maps.*
+### *Where scattered thoughts become beautiful decisions.*
 
-<img src="./public/logo.png" width="120"/>
+An AI-powered visual thinking workspace that transforms complex decisions into interactive thinking maps.
 
-**An AI-powered visual thinking workspace that helps you untangle complex decisions, brainstorm ideas, and explore possibilities — one thought at a time.**
+Instead of chatting with AI, **think alongside it.**
 
 Built with **GPT-5.6 + Codex** for the **OpenAI Build Week Hackathon 2026**.
 
@@ -18,51 +18,66 @@ Built with **GPT-5.6 + Codex** for the **OpenAI Build Week Hackathon 2026**.
 
 ---
 
-# ✨ The Idea
+# 🌼 Why Mosaic?
 
-Most AI assistants answer questions.
+Most AI assistants give you **answers**.
 
 **Mosaic helps you think.**
 
-Instead of replying with paragraphs of text, Mosaic transforms your thoughts into an interactive visual workspace where ideas grow naturally.
+When you're making an important decision, your thoughts aren't linear.
 
-Whether you're deciding:
+They're messy.
+
+They branch.
+
+They connect.
+
+They contradict each other.
+
+Mosaic transforms those scattered thoughts into an interactive visual workspace where ideas grow naturally.
+
+Whether you're deciding...
 
 - 🎓 Should I study abroad?
-- 🚀 Should I start a startup?
+- 🚀 Should I build a startup?
 - 💼 Which internship should I choose?
 - 💰 Is this purchase worth it?
+- 🌍 Should I move to another city?
 
-Mosaic builds a network of connected ideas, evidence, risks, opportunities, assumptions, and recommendations that you can continue exploring.
+...Mosaic helps you explore every angle before making a decision.
 
-Think of it as **ChatGPT meets a scrapbook, sticky notes, and a mind map.**
+Think of it as:
+
+> **ChatGPT × Sticky Notes × Mind Maps × Scrapbook Thinking**
 
 ---
 
-# 🌸 Features
+# ✨ Features
 
 ## 🧠 AI Visual Thinking Engine
 
-Instead of generating long responses, GPT-5.6 creates:
+Instead of generating paragraphs, GPT-5.6 creates an interconnected network of thoughts including:
 
-- Decision Nodes
-- Evidence
-- Questions
-- Risks
-- Opportunities
-- Costs
-- Assumptions
-- Recommendations
+- 🎯 Decision
+- 💡 Ideas
+- 📖 Evidence
+- ❓ Questions
+- ⚠ Risks
+- 🌱 Opportunities
+- 💸 Costs
+- 🧩 Assumptions
+- 🔍 Unknowns
+- ✅ Recommendations
 
-...all connected into a visual reasoning graph.
+Every thought becomes a draggable paper tile connected to the rest of your reasoning.
 
 ---
 
 ## 🌱 Progressive Thinking
 
-Ideas don't appear all at once.
+Thoughts don't appear instantly.
 
-Watch your Mosaic slowly come alive as thoughts unfold naturally.
+Watch your Mosaic slowly unfold as the AI reasons through your question.
 
 ```
 🌱 Gathering ideas...
@@ -76,25 +91,25 @@ Watch your Mosaic slowly come alive as thoughts unfold naturally.
 
 ## 💬 Continue Thinking
 
-Every idea can become another idea.
+Thinking doesn't stop after the first answer.
 
 Ask follow-up questions like:
 
 > "What if I get a scholarship?"
 
-or
-
 > "Compare this with studying in India."
 
-New branches grow without replacing your original thinking.
+> "What are the long-term career effects?"
+
+Mosaic grows your existing thinking map instead of replacing it.
 
 ---
 
-## 📒 Thinking Notebook
+## 📝 Interactive Thinking Notebook
 
 Every tile has its own notebook.
 
-Store:
+Capture:
 
 - Notes
 - Evidence
@@ -102,29 +117,30 @@ Store:
 - Action Items
 - AI Suggestions
 
-Everything autosaves as you think.
+Everything autosaves while you think.
 
 ---
 
-## 🎨 Interactive Thinking Board
+## 🎨 Interactive Canvas
 
-- Drag tiles
-- Connect ideas
-- Rename thoughts
-- Change tile types
-- Duplicate
-- Delete
-- Undo / Redo
+Your thoughts stay editable.
 
-Make the thinking process your own.
+- ✏ Rename tiles
+- 🎯 Change tile type
+- 🖱 Drag anywhere
+- 🔗 Connect ideas
+- 📌 Pin important thoughts
+- 📄 Duplicate
+- 🗑 Delete
+- ↩ Undo / Redo
 
 ---
 
-## 💾 Local Persistence
+## 💾 Persistence
 
-Your Mosaics stay with you.
+Every Mosaic is automatically saved.
 
-Boards automatically save and restore using browser storage.
+Return anytime and continue exactly where you left off.
 
 No account required.
 
@@ -132,92 +148,120 @@ No account required.
 
 ## 📚 Dashboard
 
-Manage multiple thinking pages.
+Manage multiple thinking journeys.
 
-Rename them.
-
-Open them later.
-
-Continue where you left off.
+- Recent Pages
+- Starter Templates
+- Rename Boards
+- Open Previous Mosaics
 
 ---
 
-# 🏗 Tech Stack
+# 📸 Preview
 
-| Frontend | AI | Other |
-|-----------|----|-------|
+> *(Replace these with your screenshots before submission.)*
+
+### Landing Page
+
+![Landing](assets/landing.png)
+
+---
+
+### AI Thinking Board
+
+![Thinking Board](assets/board.png)
+
+---
+
+### Continue Thinking
+
+![Continue Thinking](assets/continue.png)
+
+---
+
+### Thinking Notebook
+
+![Notebook](assets/notebook.png)
+
+---
+
+# ⚙ Tech Stack
+
+| Frontend | AI | Supporting Libraries |
+|-----------|----|----------------------|
 | Next.js 15 | GPT-5.6 | React Flow |
-| React | OpenAI Responses API | TypeScript |
-| Tailwind CSS | Codex | Local Storage |
+| React | OpenAI Responses API | Tailwind CSS |
+| TypeScript | Codex | Local Storage |
 
 ---
 
-# 🤖 GPT-5.6
+# 🤖 How GPT-5.6 Works
 
-GPT-5.6 powers the **Visual Thinking Engine**.
+GPT-5.6 powers Mosaic's **Visual Thinking Engine**.
 
-Instead of generating plain text, it produces structured JSON representing:
+Instead of producing plain text, it generates structured reasoning as validated JSON representing:
 
-- connected reasoning tiles
-- evidence
-- uncertainty
-- opportunities
-- recommendations
-- follow-up thinking branches
+- Connected reasoning tiles
+- Evidence
+- Risks
+- Opportunities
+- Unknowns
+- Recommendations
+- Follow-up reasoning branches
 
-This structured output is validated before being rendered into the visual workspace.
+The application validates the AI response before rendering it into an interactive visual thinking workspace.
 
 ---
 
 # ⚡ How Codex Accelerated Development
 
-Codex was used throughout development to accelerate implementation while preserving the overall product vision.
+Codex played a central role throughout development.
 
-It helped with:
+It accelerated implementation of:
 
-- Building the Visual Thinking Engine
-- Interactive board editing
-- React Flow integration
-- AI continuation flow
-- Notebook synchronization
+- Visual Thinking Engine
+- React Flow canvas
+- Progressive tile generation
+- Continue Thinking workflow
+- Interactive notebook
 - Local persistence
-- Dashboard management
+- Dashboard
 - Error handling
 - TypeScript refactoring
-- UX polish
+- UX improvements
 - Build verification
 
-Every feature was iteratively refined through conversations with Codex while maintaining the application's scrapbook-inspired experience.
+The overall product vision, interaction design, and iterative refinement remained developer-driven, while Codex significantly sped up implementation and experimentation.
 
 ---
 
-# 🚀 Running Locally
+# 🚀 Getting Started
 
-Clone the repository.
+Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Mosaic.git
+git clone https://github.com/Tvisha-tech88/Mosaic.git
 ```
 
-Install dependencies.
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Create a `.env.local`
+Create a `.env.local` file:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
 ```
 
-Run the application.
+Run the development server:
 
 ```bash
 npm run dev
 ```
 
-Open
+Open:
 
 ```
 http://localhost:3000
@@ -225,43 +269,43 @@ http://localhost:3000
 
 ---
 
-# 📂 Project Structure
+# 📁 Project Structure
 
 ```
 src
- ├── app
- ├── components
- ├── hooks
- ├── lib
- ├── services
- └── prisma
+├── app
+├── components
+├── hooks
+├── lib
+├── services
+└── prisma
 ```
 
 ---
 
-# 🌟 Future Ideas
+# 💡 Future Improvements
 
-- Cloud synchronization
-- Real-time collaboration
-- Export to PDF
-- Voice thinking mode
-- AI-generated summaries
-- Canvas templates
-- Mobile experience
-
----
-
-# 📹 Demo
-
-*(Add your YouTube link here after recording.)*
+- ☁ Cloud sync
+- 👥 Real-time collaboration
+- 🎤 Voice thinking mode
+- 📄 Export to PDF
+- 📱 Mobile-first experience
+- 🧠 AI-generated summaries
+- 🎨 More thinking templates
 
 ---
 
-# 💙 Built For
+# 🏆 Built For
 
 **OpenAI Build Week Hackathon 2026**
 
 Built using **GPT-5.6** and **Codex**.
+
+---
+
+# 📜 License
+
+This project is licensed under the **MIT License**.
 
 ---
 
@@ -270,5 +314,7 @@ Built using **GPT-5.6** and **Codex**.
 ### 🌼 Happy Thinking.
 
 *"Every big decision begins as a tiny thought."*
+
+Made with ❤️, curiosity, and countless sticky notes.
 
 </div>
