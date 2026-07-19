@@ -1,0 +1,19 @@
+"use client";
+
+import { ChevronDown, FileText, Lightbulb, Link2, PanelRightClose, Paperclip, Sparkles, StickyNote, X } from "lucide-react";
+import type { Node } from "@xyflow/react";
+import { cn } from "@/lib/utils";
+import type { MosaicTileData } from "./types";
+
+type Section = { label: string; icon: typeof FileText; content: string };
+export function ThinkingNotebook({ open, onClose, selectedTile, compact }: { open: boolean; onClose: () => void; selectedTile?: Node<MosaicTileData>; compact?: boolean }) {
+  const data = selectedTile?.data;
+  const sections: Section[] = data ? [
+    { label: "Summary", icon: FileText, content: data.note || "A thought in progress." },
+    { label: "Description", icon: StickyNote, content: data.description || data.note || "No extra description yet." },
+    { label: "Notes", icon: Lightbulb, content: data.notes || "Keep the details that make this thought useful." },
+    { label: "Evidence", icon: Paperclip, content: data.evidence?.length ? data.evidence.join(" · ") : "No supporting evidence collected yet." },
+    { label: "Related Tiles", icon: Link2, content: data.relatedTiles?.length ? data.relatedTiles.join(" · ") : "Connections will gather here as the page grows." },
+  ] : [];
+  return <aside className={cn("journal-spread z-30 flex h-full w-[340px] shrink-0 flex-col border-l border-[#e7dfd5] bg-[#fffaf3]", compact ? "fixed inset-y-0 right-0 shadow-[-14px_0_40px_rgba(68,48,33,.16)]" : "hidden 2xl:flex", open ? "translate-x-0" : "translate-x-full 2xl:translate-x-0")}><div className="journal-spine absolute bottom-0 left-0 top-0 w-1"/><header className="relative border-b border-[#e7dfd5] px-6 pb-5 pt-5"><span className="absolute right-7 top-0 h-5 w-16 -rotate-3 bg-[#b8a4e3]/45"/><div className="flex items-start justify-between gap-3"><div><p className="font-hand text-xs font-bold uppercase tracking-[.15em] text-[#9b7b65]">Thinking notebook</p><h2 className="mt-1 text-lg font-black text-[#463a33]">{data?.title ?? "Thinking page"}</h2></div><button onClick={onClose} className="rounded-full p-2 text-[#887b70] hover:bg-[#f1e9df]" aria-label="Close notebook"><X className="2xl:hidden" size={18}/><PanelRightClose className="hidden 2xl:block" size={18}/></button></div></header><div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">{data ? <><div className="mb-5 rounded-[14px_10px_15px_11px] border border-[#e2d3c1] bg-[#fffdf8] p-4"><p className="text-[10px] font-black uppercase tracking-[.15em] text-[#9b897c]">Selected tile</p><p className="mt-2 text-sm font-bold leading-5 text-[#55473e]">{data.note}</p></div><div className="space-y-2">{sections.map(({ label, icon: Icon, content }) => <details key={label} className="group rounded-[12px_9px_13px_10px] border border-[#eadfd2] bg-[#fffdf9]" open={label === "Summary"}><summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-[#594b41]"><span className="flex items-center gap-2"><Icon size={15} className="text-[#b16f59]"/>{label}</span><ChevronDown size={15} className="transition group-open:rotate-180"/></summary><p className="border-t border-[#f0e6da] px-4 py-3 text-xs leading-5 text-[#86776b]">{content}</p></details>)}</div><section className="mt-5 rounded-[15px_11px_16px_12px] bg-[#f7d96e]/35 p-4"><p className="flex items-center gap-2 text-xs font-black uppercase tracking-[.13em] text-[#7a6436]"><Sparkles size={14}/> Future AI suggestions</p><p className="mt-2 text-xs leading-5 text-[#7e6a47]">{data.suggestions?.length ? data.suggestions.join(" · ") : "New angles will appear here as the Mosaic grows."}</p></section></> : <div className="rounded-[14px_10px_15px_11px] border border-dashed border-[#ddccb8] bg-[#fffaf5] p-4 text-sm leading-5 text-[#817368]">Your notebook will fill in as the first tile arrives.</div>}</div></aside>;
+}
