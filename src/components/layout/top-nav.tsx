@@ -1,3 +1,3 @@
-import { Bell, MoreHorizontal, Share2, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-export function TopNav({title="Untitled Mosaic"}:{title?:string}){return <header className="flex h-[72px] items-center justify-between border-b border-[#e7dfd5] bg-[#fffaf3]/90 px-4 backdrop-blur-sm md:px-6"><div><p className="text-[15px] font-black text-[#423a35]">{title}</p><p className="mt-0.5 text-xs font-medium text-[#9c8d80]">Saved in your studio · just now</p></div><div className="flex items-center gap-2"><button aria-label="Notifications" className="rounded-full p-2 text-[#887b70] hover:bg-[#f4eee6]"><Bell size={18}/></button><button aria-label="More options" className="rounded-full p-2 text-[#887b70] hover:bg-[#f4eee6]"><MoreHorizontal size={19}/></button><Button variant="outline" className="hidden sm:flex"><Share2 size={15}/> Share</Button><Button className="px-3"><Sparkles size={15}/> Add a Tile</Button></div></header>}
+export function TopNav({ title = "Untitled Mosaic" }: { title?: string }) {
+  return <header className="flex h-[72px] items-center border-b border-[#e7dfd5] bg-[#fffaf3]/90 px-4 backdrop-blur-sm md:px-6"><div><p className="text-[15px] font-black text-[#423a35]">{title}</p><p className="mt-0.5 text-xs font-medium text-[#9c8d80]">Saved in your studio</p></div></header>;
+}

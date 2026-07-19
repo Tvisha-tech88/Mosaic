@@ -13,6 +13,10 @@ export default function LandingPage() {
   const [prompt, setPrompt] = useState(0);
   const [question, setQuestion] = useState(prompts[1]);
   const router = useRouter();
+  useEffect(() => {
+    const templatePrompt = new URLSearchParams(window.location.search).get("prompt");
+    if (templatePrompt) setQuestion(templatePrompt);
+  }, []);
   useEffect(() => { const timer = setInterval(() => setPrompt((index) => (index + 1) % prompts.length), 3100); return () => clearInterval(timer); }, []);
   const buildMosaic = () => router.push(`/canvas/new?question=${encodeURIComponent(question.trim() || prompts[prompt])}`);
 

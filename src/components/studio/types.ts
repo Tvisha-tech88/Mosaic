@@ -10,10 +10,19 @@ export type MosaicTileData = {
   evidence?: string[];
   relatedTiles?: string[];
   suggestions?: string[];
+  questions?: string[];
+  actionItems?: MosaicActionItem[];
   priority?: number;
+  createdAt?: string;
   lastUpdated?: string;
+  lastAiUpdated?: string;
+  relatedTileIds?: string[];
+  relatedTileLinks?: Array<{ id: string; title: string }>;
   arriving?: boolean;
   onUpdate?: (id: string, changes: Partial<MosaicTileData>) => void;
+  onSelect?: (id: string) => void;
 };
+
+export type MosaicActionItem = { id: string; text: string; completed: boolean };
 
 export type MosaicNode = Node<MosaicTileData>;

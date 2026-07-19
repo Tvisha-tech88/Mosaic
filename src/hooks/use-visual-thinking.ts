@@ -8,16 +8,18 @@ const statuses = ["Gathering ideas...", "Finding evidence...", "Looking for risk
 
 export type ThinkingPhase = "idle" | "loading" | "revealing" | "complete" | "error";
 
-export function useVisualThinking(question?: string) {
+export function useVisualThinking(question?: string, enabled = true) {
   const [phase, setPhase] = useState<ThinkingPhase>("idle");
   const [status, setStatus] = useState("");
   const [mosaic, setMosaic] = useState<ThinkingMosaic>();
   const [visibleTiles, setVisibleTiles] = useState<ThinkingTile[]>([]);
   const [visibleConnections, setVisibleConnections] = useState<Array<{ source: string; target: string }>>([]);
   const runId = useRef(0);
+  const requesting = useRef(false);
 
   const generate = useCallback(async () => {
-    if (!question?.trim()) return;
+    if (!enabled || !question?.trim() || requesting.current) return;
+    requesting.current = true;
     const id = ++runId.current;
     setPhase("loading"); setStatus(statuses[0]); setMosaic(undefined); setVisibleTiles([]); setVisibleConnections([]);
     try {
@@ -36,9 +38,11 @@ export function useVisualThinking(question?: string) {
       if (id === runId.current) { setStatus("Your thinking page is taking shape..."); setPhase("complete"); }
     } catch {
       if (id === runId.current) { setStatus(""); setPhase("error"); }
+    } finally {
+      requesting.current = false;
     }
-  }, [question]);
+  }, [enabled, question]);
 
-  useEffect(() => { generate(); return () => { runId.current += 1; }; }, [generate]);
+  useEffect(() => { generate(); }, [generate]);
   return { phase, status, mosaic, visibleTiles, visibleConnections, retry: generate };
 }

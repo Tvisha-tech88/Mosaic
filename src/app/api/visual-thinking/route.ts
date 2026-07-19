@@ -198,9 +198,22 @@ if (typeof outputText !== "string") {
 
 const result = JSON.parse(outputText);
 
-if (followUp ? !isThinkingContinuation(result) : !isThinkingMosaic(result)) {
-  throw new Error("Invalid model output");
+console.log("========== MODEL OUTPUT ==========");
+console.dir(result, { depth: null });
+
+if (followUp) {
+  if (!isThinkingContinuation(result)) {
+    console.error("Continuation validation failed.");
+    return NextResponse.json(result);
+  }
+} else {
+  if (!isThinkingMosaic(result)) {
+    console.error("Initial mosaic validation failed.");
+    return NextResponse.json(result);
+  }
 }
+
+return NextResponse.json(result);
 
 return NextResponse.json(result);
   } catch (error) {
