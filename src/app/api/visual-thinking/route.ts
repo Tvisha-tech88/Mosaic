@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { isThinkingMosaic } from "@/lib/visual-thinking";
+import { isThinkingContinuation, isThinkingMosaic } from "@/lib/visual-thinking";
 
 export const runtime = "nodejs";
 
@@ -61,14 +61,56 @@ Keep descriptions under 28 words.
 If information is uncertain, create Question, Unknown or Assumption tiles instead of inventing facts.
 `;
 
+const continuationInstructions = `You are Mosaic's Continuation Thinking Engine.
+
+The current Mosaic already exists. Extend it; do not replace it.
+
+IMPORTANT:
+- Never recreate an existing idea.
+- Never return, rename, or modify an existing tile.
+- Only create genuinely new reasoning prompted by the follow-up question.
+- Connect new reasoning to an existing tile when relevant.
+- Return JSON only, with no markdown or explanation.
+
+Return exactly this shape:
+{
+  "newTiles":[
+    {
+      "id":"new-unique-id",
+      "title":"...",
+      "type":"decision|idea|evidence|question|risk|opportunity|cost|assumption|unknown|recommendation",
+      "description":"...",
+      "priority":2,
+      "connections":[],
+      "x":0,
+      "y":0,
+      "notes":"...",
+      "evidence":[],
+      "suggestions":[]
+    }
+  ],
+  "newConnections":[{"source":"tile-id","target":"tile-id"}]
+}
+
+Create 2-5 new tiles. Use new ids that do not collide with existing ids. Keep titles under 10 words and descriptions under 28 words. Every connection must include at least one newly-created tile. Use Question, Unknown, or Assumption tiles instead of inventing uncertain facts.`;
+
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as { question?: unknown; followUp?: unknown; tiles?: unknown; relationships?: unknown };
+    const body = (await request.json()) as {
+      question?: unknown;
+      followUp?: unknown;
+      followUpQuestion?: unknown;
+      originalQuestion?: unknown;
+      mosaicSummary?: unknown;
+      tiles?: unknown;
+      connections?: unknown;
+      selectedTileId?: unknown;
+    };
 
-    const question =
-      typeof body.question === "string"
-        ? body.question.trim()
-        : "";
+    const followUp = body.followUp === true;
+
+    const requestedQuestion = followUp ? body.followUpQuestion : body.question;
+    const question = typeof requestedQuestion === "string" ? requestedQuestion.trim() : "";
 
     if (!question || question.length > 1500) {
       return NextResponse.json(
@@ -86,14 +128,15 @@ export async function POST(request: Request) {
       );
     }
 
-    const followUp = body.followUp === true;
+    const originalQuestion = typeof body.originalQuestion === "string" ? body.originalQuestion.trim() : "";
+    const mosaicSummary = typeof body.mosaicSummary === "string" ? body.mosaicSummary.trim() : "";
     const existingTiles = Array.isArray(body.tiles) ? body.tiles : [];
-    const relationships = Array.isArray(body.relationships) ? body.relationships : [];
-    const followUpContext = followUp ? `
-This is a follow-up, not a replacement. Return ONLY 2-5 NEW tiles and NEW relationships needed for the follow-up. Never repeat or modify existing tile ids.
-Existing tiles: ${JSON.stringify(existingTiles)}
-Existing relationships: ${JSON.stringify(relationships)}
-` : "";
+    const connections = Array.isArray(body.connections) ? body.connections : [];
+    const selectedTileId = typeof body.selectedTileId === "string" ? body.selectedTileId : undefined;
+
+    if (followUp && (!originalQuestion || !mosaicSummary)) {
+      return NextResponse.json({ message: "Missing continuation context." }, { status: 400 });
+    }
     const response = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: {
@@ -102,15 +145,11 @@ Existing relationships: ${JSON.stringify(relationships)}
       },
       body: JSON.stringify({
         model: "gpt-5.6",
-        instructions: visualThinkingInstructions,
+        instructions: followUp ? continuationInstructions : visualThinkingInstructions,
         input: `
 Return ONLY valid JSON.
 
-The user's thinking prompt is:
-
-"${question}"
-
-${followUpContext}
+${followUp ? `Original question:\n"${originalQuestion}"\n\nCurrent Mosaic summary:\n"${mosaicSummary}"\n\nCurrent tiles (id, title, type only):\n${JSON.stringify(existingTiles)}\n\nCurrent connections:\n${JSON.stringify(connections)}\n\nCurrently selected tile:\n${selectedTileId ?? "none"}\n\nFollow-up question:\n"${question}"` : `The user's thinking prompt is:\n\n"${question}"`}
 
 Do not include markdown.
 
@@ -157,13 +196,13 @@ if (typeof outputText !== "string") {
   throw new Error("Missing model output");
 }
 
-const mosaic = JSON.parse(outputText);
+const result = JSON.parse(outputText);
 
-if (!isThinkingMosaic(mosaic)) {
+if (followUp ? !isThinkingContinuation(result) : !isThinkingMosaic(result)) {
   throw new Error("Invalid model output");
 }
 
-return NextResponse.json(mosaic);
+return NextResponse.json(result);
   } catch (error) {
     console.error("========== VISUAL THINKING ERROR ==========");
     console.error(error);
