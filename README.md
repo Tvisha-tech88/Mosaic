@@ -172,6 +172,11 @@ Manage multiple thinking journeys.
 ![Thinking Board](assets/board.png)
 
 ---
+###   Dashboard
+
+![Dashboard](assets/dashboard.png)
+
+---
 
 
 ### Thinking Notebook
